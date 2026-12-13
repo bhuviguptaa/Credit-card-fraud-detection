@@ -88,12 +88,17 @@ def clean_data(raw):
 
     invalid_binary_total = 0
     for col in ["is_online", "is_recurring", "is_international"]:
-        invalid = ~df[col].isin([0, 1])
+        df[col] = df[col].replace({
+            True: 1,
+            False: 0,
+            "True": 1,
+            "False": 0,
+        })
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+        invalid = df[col].isna() | (~df[col].isin([0, 1]))
         invalid_binary_total += int(invalid.sum())
-        if col in ["is_online", "is_recurring", "is_international"]:
-           df.loc[invalid, col] = False
-        else:
-           df.loc[invalid, col] = 0
+        df.loc[invalid, col] = 0
+        df[col] = df[col].astype(int)
     report.append(("invalid_binary_flags_replaced_with_0", invalid_binary_total))
 
     for col in ["merchant_name", "merchant_category", "merchant_city",
