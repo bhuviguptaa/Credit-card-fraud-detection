@@ -147,5 +147,25 @@ function initReports() {
   });
 }
 
-const starters = { dashboard: initDashboard, transactions: () => initTable("/api/transactions"), fraud: initFraud, cardholder: initCards, reports: initReports };
+function initCheck() {
+  const form = $("checkForm");
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(form).entries());
+    body.timestamp = body.timestamp.replace("T", " ");
+    try {
+      const res = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || "Request failed");
+      $("errorBox").hidden = true;
+      const note = d.known_card ? `Card history used: ${nf.format(d.card_transactions)} transactions.` : "Cardholder not found in the dataset, so only the high-value rule could be evaluated.";
+      $("checkResult").innerHTML = `<div class="verdict ${d.flagged ? "flag" : "clear"}">${d.flagged ? "FLAGGED: suspicious by the rules" : "CLEAR: no rule fired"}</div>` +
+        d.rules.map((r) => `<div class="rule-line ${r.fired ? "fired" : ""}"><strong>${esc(r.rule)}:</strong> ${r.fired ? "fired" : "not fired"}<br><span class="muted">${esc(r.detail)}</span></div>`).join("") +
+        `<p class="muted">${note}</p>`;
+    } catch (err) { showError(err.message); }
+  };
+  $("clearBtn").onclick = () => { $("checkResult").innerHTML = '<p class="muted">Submit a transaction to see the result.</p>'; };
+}
+
+const starters = { check: initCheck, dashboard: initDashboard, transactions: () => initTable("/api/transactions"), fraud: initFraud, cardholder: initCards, reports: initReports };
 if (starters[page]) starters[page]().catch(() => {});

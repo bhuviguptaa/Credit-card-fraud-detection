@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Check a Transaction{% endblock %}
+{% block heading %}Check a Transaction{% endblock %}
+{% block sub %}Run the three fraud rules on details you enter{% endblock %}
+{% block body %}
+<section class="two-col">
+<div class="card"><h3>Enter transaction details</h3>
+<form id="checkForm" class="stack">
+<label>Cardholder ID <input name="cardholder_id" placeholder="e.g. CH-00000047" id="cardInput"></label>
+<label>Amount <input type="number" step="0.01" min="0.01" name="amount" required placeholder="e.g. 1500.00"></label>
+<label>Date and time <input type="datetime-local" name="timestamp" required></label>
+<div class="btn-row"><button class="btn" type="submit">Check transaction</button><button class="btn ghost" type="reset" id="clearBtn">Clear</button></div>
+</form>
+<p class="muted">Use a cardholder ID from the Cardholder Analysis page. Velocity and unusual-spend rules need that card's history; without a known card only the high-value rule runs.</p></div>
+<div class="card"><h3>Result</h3><div id="checkResult"><p class="muted">Submit a transaction to see the result.</p></div></div>
+</section>
+<section class="card"><h3>How to read this</h3>
+<p>This is a rule-based screen using the same rules as the rest of the project. A flag means the transaction looks suspicious by these rules. It is not proof of fraud, and a clear result does not guarantee the transaction is genuine. Precision and recall on the Fraud Detection page show how often these rules are right on the dataset.</p></section>
+{% endblock %}

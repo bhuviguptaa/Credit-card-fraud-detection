@@ -433,14 +433,65 @@ def api_oracle_status():
         return jsonify({"configured": True, "error": str(exc)}), 502
 
 
+@app.route("/check")
+def check_page():
+    return render_template("check.html", page="check")
+
+
+@app.route("/api/check", methods=["POST"])
+def api_check():
+    """Apply the same three rules to a transaction typed in by the user."""
+    body = request.get_json(silent=True) or {}
+    df = STATE["df"]
+    th = STATE["thresholds"]
+
+    amount = to_number(str(body.get("amount", "")).strip(), "amount")
+    if amount is None or amount <= 0:
+        raise ApiError("Enter an amount greater than 0.")
+    ts_text = str(body.get("timestamp", "")).strip()
+    if not ts_text:
+        raise ApiError("Enter the transaction date and time.")
+    ts = to_date(ts_text, "timestamp")
+    card_id = str(body.get("cardholder_id", "")).strip()
+
+    history = df[df["cardholder_id"] == card_id] if card_id else df.iloc[0:0]
+    known_card = len(history) > 0
+
+    # Rule 1: high value (needs no card history)
+    r1 = amount >= th["high_value_threshold_p99"]
+    r1_text = f"Amount {amount:,.2f} vs high-value threshold {th['high_value_threshold_p99']:,.2f}"
+
+    # Rule 2: velocity - this transaction plus earlier ones in the previous 10 minutes
+    if known_card:
+        window = history[(history["timestamp"] >= ts - pd.Timedelta(minutes=10)) & (history["timestamp"] <= ts)]
+        count = len(window) + 1
+        r2 = count >= 3
+        r2_text = f"{count} transactions on this card in the 10 minutes up to this time (rule fires at 3 or more)"
+    else:
+        r2, r2_text = False, "Not evaluated: cardholder ID not found in the dataset"
+
+    # Rule 3: unusual spend vs this card's average
+    if known_card:
+        avg = float(history["amount"].mean())
+        r3 = amount > 4 * avg and amount >= th["unusual_spend_overall_p90"]
+        r3_text = f"Card average {avg:,.2f}; needs amount above {4 * avg:,.2f} and above {th['unusual_spend_overall_p90']:,.2f}"
+    else:
+        r3, r3_text = False, "Not evaluated: cardholder ID not found in the dataset"
+
+    rules = [
+        {"rule": "High-value transaction", "fired": bool(r1), "detail": r1_text},
+        {"rule": "Velocity (3+ in 10 min)", "fired": bool(r2), "detail": r2_text},
+        {"rule": "Unusual spend vs card average", "fired": bool(r3), "detail": r3_text},
+    ]
+    return jsonify({
+        "flagged": bool(r1 or r2 or r3),
+        "rules": rules,
+        "known_card": bool(known_card),
+        "card_transactions": int(len(history)),
+    })
+
+
 if __name__ == "__main__":
     load_data()
     print(f"Loaded {len(STATE['df']):,} cleaned transactions from {STATE['source']}")
     app.run(debug=False, host="127.0.0.1", port=5000)
-    import os
-
-if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000))
-    )
