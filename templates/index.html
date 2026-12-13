@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block heading %}Credit Card Transaction and Fraud Pattern Analysis{% endblock %}
+{% block sub %}HCL Data Analyst Training - Final Project (Banking and Finance){% endblock %}
+{% block body %}
+
+<section class="hero card"><h2>Find suspicious card activity with simple, explainable rules</h2>
+<p>This project analyses card transactions, applies three rule-based fraud checks and compares the flags with actual fraud labels. Every number on this website is calculated live from the dataset.</p>
+<div class="btn-row"><a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a><a class="btn ghost" href="{{ url_for('fraud_detection_page') }}">View fraud detection</a></div></section>
+<section class="kpi-grid"><div class="kpi "><span>Total Transactions</span><strong id="k_total">-</strong></div><div class="kpi "><span>Cardholders</span><strong id="k_cards">-</strong></div><div class="kpi danger"><span>Actual Fraud</span><strong id="k_fraud">-</strong></div><div class="kpi "><span>Fraud Percentage</span><strong id="k_pct">-</strong></div><div class="kpi "><span>Date Range</span><strong id="k_period">-</strong></div><div class="kpi "><span>Rule Precision</span><strong id="k_prec">-</strong></div></section>
+<section class="two-col"><div class="card"><h3>Purpose</h3><p>Show how a bank analyst can separate normal from fraudulent card activity, measure how well simple rules recover known fraud, and present the findings clearly.</p></div>
+<div class="card"><h3>Objectives</h3><ul><li>Analyse normal and fraudulent transactions</li><li>Spot unusual amounts, times and bursts</li><li>Apply three rule-based checks</li><li>Compare flags with actual labels</li><li>Report precision and recall</li></ul></div></section>
+{% endblock %}

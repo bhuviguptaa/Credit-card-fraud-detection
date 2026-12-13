@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}About Project{% endblock %}
+{% block heading %}About Project{% endblock %}
+{% block sub %}Problem, method, rules and technology{% endblock %}
+{% block body %}
+
+<section class="two-col"><div class="card"><h3>Problem Statement</h3><p>Card fraud is rare but costly. A bank needs a transparent first-line check that surfaces suspicious transactions without overwhelming investigators, and needs to measure how well that check works.</p></div>
+<div class="card"><h3>Methodology</h3><ol><li>Load the transaction CSV</li><li>Remove duplicates and invalid rows</li><li>Explore normal vs fraud behaviour</li><li>Apply three rules</li><li>Compare flags with actual labels</li><li>Report precision and recall</li></ol></div></section>
+<section class="card"><h3>Fraud Detection Rules</h3><div class="table-wrap"><table><thead><tr><th>Rule</th><th>Condition</th></tr></thead><tbody>
+<tr><td>High-value</td><td>Amount at or above the 99th percentile of all valid amounts</td></tr>
+<tr><td>Velocity</td><td>3 or more transactions on the same card within 10 minutes</td></tr>
+<tr><td>Unusual spend</td><td>Amount above 4 times the card's average and above the overall 90th percentile</td></tr></tbody></table></div>
+<p class="muted">A transaction is flagged if any rule fires. Actual labels (is_fraud) are used only to evaluate the flags, never to create them.</p></section>
+<section class="two-col"><div class="card"><h3>Technology Stack</h3><ul><li>Python, Pandas, NumPy: cleaning and rules</li><li>Flask: backend API</li><li>HTML, CSS, JavaScript, Chart.js: frontend</li><li>Oracle SQL: database queries and views</li><li>Power BI: dashboard</li></ul></div>
+<div class="card"><h3>Limitations</h3><ul><li>Dataset is synthetic</li><li>Static thresholds, not production rules</li><li>Amounts are local currency with no conversion</li><li>False positives are expected</li></ul></div></section>
+{% endblock %}

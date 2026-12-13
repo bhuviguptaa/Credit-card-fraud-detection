@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/synthetic_transactions.csv
+data/*.zip
+outputs/*.csv
+!outputs/sample_demo/*.csv
+.env

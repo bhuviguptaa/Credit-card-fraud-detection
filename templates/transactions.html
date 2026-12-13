@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Transaction Explorer{% endblock %}
+{% block heading %}Transaction Explorer{% endblock %}
+{% block sub %}Search, filter and page through every cleaned transaction{% endblock %}
+{% block body %}
+<section class="card"><form id="filterForm" class="filters">
+<input name="transaction_id" placeholder="Transaction ID">
+<input name="cardholder_id" placeholder="Cardholder ID">
+<label>From <input type="date" name="date_from"></label>
+<label>To <input type="date" name="date_to"></label>
+<input type="number" step="0.01" name="min_amount" placeholder="Min amount">
+<input type="number" step="0.01" name="max_amount" placeholder="Max amount">
+<select name="status"><option value="all">All labels</option><option value="fraud">Actual fraud</option><option value="normal">Actual normal</option></select>
+<button class="btn" type="submit">Apply</button><button class="btn ghost" type="button" id="resetBtn">Reset</button></form><p id="resultCount" class="muted"></p><div class="table-wrap"><table><thead><tr><th>Transaction ID</th><th>Cardholder</th><th>Time</th><th>Merchant</th><th>Category</th><th>Amount</th><th>Actual label</th><th>Predicted flag</th><th>Rules fired</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="pager"><button class="btn ghost" id="prevBtn">Previous</button><span id="pageInfo"></span><button class="btn ghost" id="nextBtn">Next</button></div></section>
+{% endblock %}

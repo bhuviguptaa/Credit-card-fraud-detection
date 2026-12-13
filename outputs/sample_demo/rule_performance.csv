@@ -1,0 +1,4 @@
+rule,flagged,true_positives,false_positives,false_negatives,precision,recall
+high_value_flag,51,51,0,27,1.0,0.6538
+velocity_flag,24,24,0,54,1.0,0.3077
+unusual_spend_flag,91,78,13,0,0.8571,1.0

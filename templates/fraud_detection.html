@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Fraud Detection{% endblock %}
+{% block heading %}Fraud Detection{% endblock %}
+{% block sub %}Rule-based flags compared with actual fraud labels{% endblock %}
+{% block body %}
+
+<section class="kpi-grid"><div class="kpi "><span>Precision</span><strong id="k_prec">-</strong></div><div class="kpi "><span>Recall</span><strong id="k_rec">-</strong></div><div class="kpi "><span>F1 Score</span><strong id="k_f1">-</strong></div><div class="kpi "><span>Flagged Transactions</span><strong id="k_flag">-</strong></div><div class="kpi "><span>True Positives</span><strong id="k_tp">-</strong></div><div class="kpi "><span>False Positives</span><strong id="k_fp">-</strong></div><div class="kpi "><span>False Negatives</span><strong id="k_fn">-</strong></div></section>
+<section class="two-col"><div class="card"><h3>Confusion Matrix</h3><table class="cm"><tr><th></th><th>Predicted Normal</th><th>Predicted Fraud</th></tr>
+<tr><th>Actual Normal</th><td id="cm_tn">-</td><td id="cm_fp" class="bad">-</td></tr><tr><th>Actual Fraud</th><td id="cm_fn" class="bad">-</td><td id="cm_tp" class="good">-</td></tr></table>
+<p class="muted">Precision = TP / (TP + FP). Recall = TP / (TP + FN).</p></div>
+<div class="card"><h3>Performance by Rule</h3><div class="table-wrap"><table><thead><tr><th>Rule</th><th>Flagged</th><th>TP</th><th>FP</th><th>Precision</th><th>Recall</th></tr></thead><tbody id="ruleBody"></tbody></table></div><p class="muted" id="thresholdNote"></p></div></section>
+<section class="card"><h3>Suspicious Transactions</h3>
+<form id="filterForm" class="filters"><input name="transaction_id" placeholder="Transaction ID"><input name="cardholder_id" placeholder="Cardholder ID">
+<select name="rule"><option value="">All rules</option><option value="high_value_flag">High-value</option><option value="velocity_flag">Velocity</option><option value="unusual_spend_flag">Unusual spend</option></select>
+<select name="status"><option value="all">All labels</option><option value="fraud">Actual fraud</option><option value="normal">Actual normal (false positives)</option></select>
+<button class="btn" type="submit">Apply</button><button class="btn ghost" type="button" id="resetBtn">Reset</button></form>
+<p id="resultCount" class="muted"></p><div class="table-wrap"><table><thead><tr><th>Transaction ID</th><th>Cardholder</th><th>Time</th><th>Merchant</th><th>Category</th><th>Amount</th><th>Actual label</th><th>Predicted flag</th><th>Rules fired</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="pager"><button class="btn ghost" id="prevBtn">Previous</button><span id="pageInfo"></span><button class="btn ghost" id="nextBtn">Next</button></div></section>
+{% endblock %}

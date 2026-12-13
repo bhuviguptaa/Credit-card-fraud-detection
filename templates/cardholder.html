@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Cardholder Analysis{% endblock %}
+{% block heading %}Cardholder Analysis{% endblock %}
+{% block sub %}Transaction history, bursts within 10 minutes and unusual spending per card{% endblock %}
+{% block body %}
+
+<section class="card"><h3>Cardholders</h3>
+<form id="cardForm" class="filters"><input name="q" placeholder="Search cardholder ID"><select name="sort"><option value="burst_transactions">Most burst transactions</option><option value="unusual_spend">Most unusual spend</option><option value="actual_fraud">Most actual fraud</option><option value="transactions">Most transactions</option></select><button class="btn" type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Cardholder</th><th>Transactions</th><th>Average</th><th>Actual fraud</th><th>Flagged</th><th>Burst txns</th><th>Max in 10 min</th><th>Unusual spend</th><th></th></tr></thead><tbody id="cardBody"></tbody></table></div>
+<div class="pager"><button class="btn ghost" id="cardPrev">Previous</button><span id="cardInfo"></span><button class="btn ghost" id="cardNext">Next</button></div></section>
+<section class="card" id="detail" hidden><h3 id="detailTitle"></h3><div class="kpi-grid" id="detailKpis"></div>
+<h4>Multiple transactions within 10 minutes</h4><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Time</th><th>Merchant</th><th>Amount</th><th>Count in 10 min</th><th>Actual</th></tr></thead><tbody id="burstBody"></tbody></table></div>
+<h4>Unusual spend vs card average</h4><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Time</th><th>Merchant</th><th>Amount</th><th>Actual</th></tr></thead><tbody id="unusualBody"></tbody></table></div>
+<h4>Transaction history</h4><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Time</th><th>Merchant</th><th>Amount</th><th>Actual</th><th>Flag</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+<div class="pager"><button class="btn ghost" id="histPrev">Previous</button><span id="histInfo"></span><button class="btn ghost" id="histNext">Next</button></div></section>
+{% endblock %}

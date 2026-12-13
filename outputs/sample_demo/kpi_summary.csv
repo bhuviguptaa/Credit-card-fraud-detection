@@ -1,0 +1,13 @@
+metric,value
+Total Transactions,5078.0
+Total Fraudulent Transactions,78.0
+Total Normal Transactions,5000.0
+Fraud Percentage,1.536
+Total Transaction Amount,538445.76
+Total Fraud Amount,164511.97
+Flagged Transactions,91.0
+Precision,0.8571
+Recall,1.0
+F1 Score,0.9231
+Flag Rate,0.0179
+High Value Threshold P99,1399.81

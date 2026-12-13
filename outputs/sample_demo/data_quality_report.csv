@@ -1,0 +1,11 @@
+check,value
+raw_rows,5092
+raw_columns,16
+duplicate_transaction_ids_removed,12
+invalid_timestamps_removed,1
+invalid_or_nonpositive_amounts_removed,1
+invalid_fraud_labels_removed,0
+missing_cardholder_ids_filled,0
+invalid_binary_flags_replaced_with_0,0
+cleaned_rows,5078
+remaining_missing_values,0

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reports{% endblock %}
+{% block sub %}Download analysis results as CSV files{% endblock %}
+{% block body %}
+
+<section class="card"><h3>Filtered transaction downloads</h3><p class="muted">Use the filters, then download. Filters apply to the first three reports.</p>
+<form id="reportForm" class="filters"><input name="transaction_id" placeholder="Transaction ID"><input name="cardholder_id" placeholder="Cardholder ID">
+<label>From <input type="date" name="date_from"></label><label>To <input type="date" name="date_to"></label>
+<input type="number" step="0.01" name="min_amount" placeholder="Min amount"><input type="number" step="0.01" name="max_amount" placeholder="Max amount">
+<select name="status"><option value="all">All labels</option><option value="fraud">Actual fraud</option><option value="normal">Actual normal</option></select></form>
+<div class="btn-row"><button class="btn" data-report="filtered_transactions.csv">Download filtered transactions</button><button class="btn" data-report="flagged_transactions.csv">Download flagged transactions</button><button class="btn" data-report="actual_fraud_transactions.csv">Download actual fraud</button></div></section>
+<section class="card"><h3>Analysis reports</h3><div class="btn-row"><a class="btn ghost" href="/api/reports/kpi_summary.csv">KPI summary</a><a class="btn ghost" href="/api/reports/rule_performance.csv">Rule performance</a><a class="btn ghost" href="/api/reports/cardholder_summary.csv">Cardholder summary</a><a class="btn ghost" href="/api/reports/data_quality_report.csv">Data quality report</a></div></section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block sub %}Live statistics from the processed dataset{% endblock %}
+{% block body %}
+
+<section class="kpi-grid"><div class="kpi "><span>Total Transactions</span><strong id="k_total">-</strong></div><div class="kpi danger"><span>Fraudulent Transactions</span><strong id="k_fraud">-</strong></div><div class="kpi "><span>Normal Transactions</span><strong id="k_normal">-</strong></div><div class="kpi "><span>Fraud Percentage</span><strong id="k_pct">-</strong></div><div class="kpi danger"><span>Total Fraud Amount</span><strong id="k_amt">-</strong></div><div class="kpi "><span>Precision</span><strong id="k_prec">-</strong></div><div class="kpi "><span>Recall</span><strong id="k_rec">-</strong></div></section>
+<section class="two-col"><div class="card"><h3>Fraud vs Normal</h3><div class="chart"><canvas id="donutChart"></canvas></div></div>
+<div class="card"><h3>Fraud Trend (daily)</h3><div class="chart"><canvas id="trendChart"></canvas></div></div></section>
+<section class="two-col"><div class="card"><h3>Fraud by Merchant Category</h3><div class="chart"><canvas id="catChart"></canvas></div></div>
+<div class="card"><h3>Fraud by Hour of Day</h3><div class="chart"><canvas id="hourChart"></canvas></div></div></section>
+<section class="card"><h3>Fraud by Amount Band</h3><div class="chart"><canvas id="bandChart"></canvas></div></section>
+{% endblock %}
